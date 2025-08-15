@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Video Editing Academy — Ultra</title>
+  <meta name="description" content="Feature-rich, kid-friendly video editing learning site — local progress, notes, bookmarks, import/export, quizzes, badges, certificate" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <h1 class="brand">🎬 Video Editing Academy</h1>
+      <nav id="nav" class="nav">
+        <a href="#catalogue">Catalogue</a>
+        <a href="#study">Study</a>
+        <a href="#challenges">Challenges</a>
+        <a href="#progress">Progress</a>
+        <a href="#profile">Profile</a>
+        <a href="#resources">Resources</a>
+      </nav>
+      <div class="toggles">
+        <label class="switch"><input type="checkbox" id="darkToggle"><span>🌗</span></label>
+        <label class="switch"><input type="checkbox" id="kidToggle"><span>🧒</span></label>
+      </div>
+    </div>
+  </header>
+
+  <section class="container hero">
+    <div class="hero-card">
+      <h2>Learn video editing — now with notes & bookmarks</h2>
+      <p class="muted">This Ultra build adds notes per lesson, bookmarks, import/export of progress, lesson sorting, timestamps, and more.</p>
+      <div class="hero-actions">
+        <a href="#catalogue" class="btn">Start Learning</a>
+        <button class="btn ghost" id="termsBtn">Terms & Conditions</button>
+        <button class="btn danger" id="resetBtn">Reset Progress</button>
+      </div>
+      <div id="badgeStrip" class="badge-strip"></div>
+    </div>
+    <div class="stats-card">
+      <h3>Your Progress</h3>
+      <div class="progress-row">
+        <div class="progress"><span id="overallBar"></span></div>
+        <strong id="overallPct">0%</strong>
+      </div>
+      <p class="muted" id="progressMeta">0 of 0 lessons • 0 quizzes solved</p>
+      <div style="margin-top:.6rem;display:flex;gap:.5rem;flex-wrap:wrap">
+        <button id="certificateBtn" class="btn secondary" disabled>Download Certificate</button>
+        <button id="exportBtn" class="btn ghost">Export Progress</button>
+        <input id="importFile" type="file" accept="application/json" style="display:none" />
+        <button id="importBtn" class="btn ghost">Import Progress</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalogue" class="container section">
+    <div class="section-head">
+      <h2>📚 Video Catalogue</h2>
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="Search lessons..." aria-label="Search lessons">
+        <select id="levelSelect" aria-label="Filter by level">
+          <option value="all">All Levels</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+        <select id="sortSelect" aria-label="Sort lessons">
+          <option value="default">Sort: Default</option>
+          <option value="title">Title</option>
+          <option value="level">Level</option>
+          <option value="recent">Last Viewed</option>
+        </select>
+        <label class="small">Import CSV<input id="csvInput" type="file" accept=".csv" class="file-input" /></label>
+      </div>
+    </div>
+    <div id="videoGrid" class="grid videos" aria-live="polite"></div>
+  </section>
+
+  <section id="study" class="container section">
+    <h2>🧭 Study Roadmap</h2>
+    <div class="grid two">
+      <article class="card">
+        <h3>Core Skills</h3>
+        <ul class="roadmap">
+          <li><span>Timeline Basics:</span> tracks, trimming, ripple edits.</li>
+          <li><span>Audio:</span> levels, EQ, noise reduction.</li>
+          <li><span>Transitions:</span> purpose, pacing, easing.</li>
+          <li><span>Text & Titles:</span> readability, motion, captions.</li>
+          <li><span>Color:</span> exposure, WB, scopes, LUTs.</li>
+          <li><span>Export:</span> codecs, bitrate, aspect ratios.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Practice Projects</h3>
+        <ul class="roadmap">
+          <li>🎥 60s vlog with story beats.</li>
+          <li>🎵 Music‑synced montage (8–12 clips).</li>
+          <li>🔊 Clean noisy audio; A/B compare.</li>
+          <li>🎨 Apply LUT and refine skin tones.</li>
+          <li>📝 Add subtitles + lower third.</li>
+          <li>🚀 Export 1080p for YouTube.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="challenges" class="container section">
+    <h2>🎯 Mini Challenges</h2>
+    <div id="quizGrid" class="grid two"></div>
+  </section>
+
+  <section id="progress" class="container section">
+    <h2>🏅 Achievements</h2>
+    <div id="achievements" class="grid four"></div>
+  </section>
+
+  <section id="profile" class="container section">
+    <h2>👤 Profile & Data</h2>
+    <div class="grid two">
+      <article class="card">
+        <label>Nickname<br><input id="nickname" type="text" placeholder="e.g., StarEditor"></label>
+        <label style="margin-top:.6rem">Avatar</label>
+        <div id="avatarRow" class="avatar-row"></div>
+        <div style="margin-top:.6rem;display:flex;gap:.5rem"><button id="saveProfile" class="btn">Save Profile</button><button id="clearProfile" class="btn ghost">Clear Profile</button></div>
+      </article>
+      <article class="card">
+        <h3>Data</h3>
+        <p class="muted">You can export your progress to a JSON file and import it later or on another device.</p>
+        <div style="display:flex;gap:.5rem;margin-top:.6rem"><button id="exportData" class="btn ghost">Export JSON</button><button id="importDataBtn" class="btn ghost">Import JSON</button></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="resources" class="container section">
+    <h2>📎 Resources</h2>
+    <div class="grid two">
+      <article class="card">
+        <h3>Starter Resources</h3>
+        <ul>
+          <li><a href="https://support.google.com/youtube/answer/]">YouTube Upload Best Practices</a></li>
+          <li><a href="#">Free music & SFX sources</a></li>
+          <li><a href="#">Royalty-free image sites</a></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Shortcuts & Tips</h3>
+        <ul>
+          <li><strong>K</strong> to pause/play in player (when focused)</li>
+          <li><strong>M</strong> toggle mute (player controls)</li>
+          <li>Use notes to timestamp important moments</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container foot-inner">
+      <div>
+        <strong>Video Editing Academy</strong>
+        <p class="muted">© <span id="year"></span>. All rights reserved.</p>
+      </div>
+      <div>
+        <button class="btn ghost" id="termsBtn2">Terms & Conditions</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Terms Modal -->
+  <dialog id="termsModal" aria-label="Terms and Conditions">
+    <form method="dialog" class="modal-body">
+      <h2>Terms & Conditions</h2>
+      <p class="muted">Last updated: <span id="termsDate"></span></p>
+      <ol>
+        <li>Educational use only. YouTube videos belong to their owners.</li>
+        <li>Progress and profile are stored locally on this device.</li>
+        <li>Kid Mode enlarges text and simplifies visuals.</li>
+        <li>No accounts or payments are required in this demo.</li>
+      </ol>
+      <div class="modal-actions"><button class="btn">Close</button></div>
+    </form>
+  </dialog>
+
+  <!-- Watch Modal with Notes & Bookmark -->
+  <dialog id="watchModal" aria-label="Watch Lesson">
+    <form method="dialog" class="modal-video">
+      <iframe id="player" width="100%" height="420" src="" allowfullscreen title="YouTube player" loading="lazy"></iframe>
+      <div class="modal-video-info">
+        <h3 id="playerTitle">Lesson</h3>
+        <p class="muted" id="playerMeta"></p>
+        <div style="display:flex;gap:.6rem;align-items:center;margin-top:.6rem">
+          <button class="btn" id="markDoneBtn" type="button">Mark Completed ✅</button>
+          <button class="btn ghost" id="bookmarkBtn" type="button">🔖 Bookmark</button>
+          <button class="btn ghost" id="copyLinkBtn" type="button">Copy Link</button>
+        </div>
+        <div style="margin-top:.8rem">
+          <label>Notes (saved locally):<br><textarea id="lessonNotes" rows="4" style="width:100%"></textarea></label>
+          <div style="display:flex;gap:.5rem;margin-top:.5rem">
+            <input id="timestampInput" type="text" placeholder="e.g., 01:23" />
+            <button id="addTimestamp" class="btn ghost" type="button">Add Timestamp</button>
+            <button id="clearNotes" class="btn ghost" type="button">Clear Notes</button>
+          </div>
+          <div id="timestampsList" class="muted" style="margin-top:.5rem"></div>
+        </div>
+        <div class="modal-actions"><button class="btn ghost">Close</button></div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
